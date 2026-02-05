@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع تلخيص النصوص الذكي - Eng_Youssef Hassan</title>
+    
+    <!-- ربط المكتبات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gray-color: #7f8c8d;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            direction: rtl;
+        }
+        
+        /* الشريط العلوي */
+        .navbar {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .language-selector {
+            margin-left: 15px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            background-color: white;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d5dbdb;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .btn-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+        
+        /* المحتوى الرئيسي */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 30px;
+            padding: 0 20px;
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .hero-section h2 {
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .hero-section p {
+            font-size: 18px;
+            color: var(--gray-color);
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+        
+        /* قسم رفع الملف */
+        .upload-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--light-color);
+            padding-bottom: 10px;
+        }
+        
+        .section-title i {
+            margin-left: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .upload-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .upload-option {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .upload-option:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .upload-option.active {
+            border-color: var(--secondary-color);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .upload-option i {
+            font-size: 50px;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .upload-area {
+            border: 3px dashed #ddd;
+            border-radius: 10px;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .upload-area:hover {
+            border-color: var(--secondary-color);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        .upload-area i {
+            font-size: 60px;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .upload-area p {
+            color: var(--gray-color);
+            margin-bottom: 10px;
+        }
+        
+        .file-types {
+            font-size: 14px;
+            color: #95a5a6;
+        }
+        
+        .video-link-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .video-link-input input {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .video-link-input button {
+            white-space: nowrap;
+        }
+        
+        .summary-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .option-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .option-card.active {
+            border-color: var(--secondary-color);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .option-card i {
+            font-size: 30px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        /* قسم الاختبار */
+        .quiz-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .timer {
+            background-color: var(--warning-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+        
+        .question-counter {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .question-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-right: 5px solid var(--secondary-color);
+        }
+        
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .options-container {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .option {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .option.selected {
+            border-color: var(--secondary-color);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .option.correct {
+            border-color: var(--success-color);
+            background-color: rgba(46, 204, 113, 0.1);
+        }
+        
+        .option.incorrect {
+            border-color: var(--accent-color);
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+        
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        /* قسم نتائج الاختبار */
+        .results-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--secondary-color) 0% 75%, #eee 75% 100%);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .score-inner {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .results-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .result-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        /* قسم الدردشة مع الذكاء الاصطناعي */
+        .ai-chat-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .chat-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .ai-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+        }
+        
+        .ai-avatar i {
+            font-size: 30px;
+            color: white;
+        }
+        
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+        
+        .user-message {
+            margin-right: auto;
+            text-align: right;
+        }
+        
+        .ai-message {
+            margin-left: auto;
+            text-align: left;
+        }
+        
+        .message-content {
+            padding: 12px 18px;
+            border-radius: 18px;
+            display: inline-block;
+        }
+        
+        .user-message .message-content {
+            background-color: var(--secondary-color);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .ai-message .message-content {
+            background-color: #e1e8ed;
+            color: var(--primary-color);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+        }
+        
+        .chat-input input {
+            flex-grow: 1;
+            padding: 15px;
+            border-radius: 10px 0 0 10px;
+            border: 1px solid #ddd;
+            border-left: none;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .chat-input button {
+            border-radius: 0 10px 10px 0;
+        }
+        
+        /* لوحة التحكم */
+        .dashboard-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* ميزات جديدة */
+        .audio-summary-section {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f0f8ff;
+            border-radius: 10px;
+            border: 1px solid #d1e7ff;
+        }
+        
+        .share-section {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f9f0ff;
+            border-radius: 10px;
+            border: 1px solid #e6d1ff;
+        }
+        
+        .share-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .share-btn.facebook {
+            background-color: #1877f2;
+            color: white;
+        }
+        
+        .share-btn.whatsapp {
+            background-color: #25d366;
+            color: white;
+        }
+        
+        .share-btn.telegram {
+            background-color: #0088cc;
+            color: white;
+        }
+        
+        .share-btn.email {
+            background-color: #ea4335;
+            color: white;
+        }
+        
+        .share-btn.copy {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        /* التذييل */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+            padding-right: 5px;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info i {
+            margin-left: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+        
+        /* نافذة تسجيل الدخول */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .login-form {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-family: 'Cairo', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--gray-color);
+            cursor: pointer;
+        }
+        
+        /* نافذة التسجيل */
+        .register-modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .register-form {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        /* نمط الاستجابة */
+        @media (max-width: 992px) {
+            .navbar-container {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 10px;
+            }
+            
+            .container {
+                margin-top: 150px;
+            }
+            
+            .upload-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h2 {
+                font-size: 28px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .quiz-controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .quiz-controls .btn {
+                width: 100%;
+            }
+            
+            .share-options {
+                flex-direction: column;
+            }
+            
+            .video-link-input {
+                flex-direction: column;
+            }
+        }
+        
+        /* تأثيرات إضافية */
+        .highlight {
+            background-color: #fffacd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .task-checkbox {
+            margin-left: 10px;
+        }
+        
+        .exam-mode {
+            background-color: #fff8e1;
+            border: 2px solid var(--warning-color);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--secondary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* إشعارات */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 3000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification.success {
+            background-color: var(--success-color);
+        }
+        
+        .notification.error {
+            background-color: var(--accent-color);
+        }
+        
+        .notification.info {
+            background-color: var(--secondary-color);
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* أدوات التحكم الصوتي */
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--secondary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .admin-credentials {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        /* عرض ملف PDF */
+        .pdf-preview {
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .pdf-preview iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+        
+        /* عرض الفيديو */
+        .video-preview {
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .video-preview iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 10px;
+        }
+        
+        /* تقدم الرفع */
+        .upload-progress {
+            margin-top: 20px;
+        }
+        
+        .progress-container {
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar-upload {
+            height: 20px;
+            background-color: var(--secondary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+            text-align: center;
+            color: white;
+            line-height: 20px;
+            font-size: 12px;
+        }
+        
+        /* تبويبات التسجيل */
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .auth-tab.active {
+            color: var(--secondary-color);
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .auth-tab:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        /* ملفاتي */
+        .my-files-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .file-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+            transition: var(--transition);
+        }
+        
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .file-icon {
+            font-size: 40px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .file-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .file-date {
+            font-size: 12px;
+            color: var(--gray-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <h1>موقع <span>تلخيص النصوص الذكي</span></h1>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#" id="home-link"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="#" id="upload-link"><i class="fas fa-file-upload"></i> رفع الملف</a></li>
+                <li><a href="#" id="my-files-link"><i class="fas fa-folder"></i> ملفاتي</a></li>
+                <li><a href="#" id="quiz-link"><i class="fas fa-question-circle"></i> الاختبارات</a></li>
+                <li><a href="#" id="ai-chat-link"><i class="fas fa-robot"></i> دردشة مع يوسف</a></li>
+                <li><a href="#" id="dashboard-link"><i class="fas fa-chart-line"></i> لوحة التحكم</a></li>
+            </ul>
+            
+            <div class="user-section">
+                <div id="user-info" style="display: none;">
+                    <div class="user-avatar" id="user-avatar">ي</div>
+                    <span id="user-email"></span>
+                </div>
+                <select class="language-selector" id="language-selector">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                </select>
+                <button class="btn btn-secondary" id="login-btn"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- قسم الترحيب -->
+        <section class="hero-section" id="home-section">
+            <h2>مرحبًا بك في موقع تلخيص النصوص الذكي</h2>
+            <p>قم بتحميل ملفات PDF أو روابط فيديو واحصل على تلخيص تلقائي فوري مع إمكانية التلخيص الصوتي والمشاركة مع الزملاء!</p>
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="start-upload-btn"><i class="fas fa-file-upload"></i> ابدأ برفع ملف</button>
+                <button class="btn btn-success" id="try-demo-btn"><i class="fas fa-play-circle"></i> جرب العرض التوضيحي</button>
+            </div>
+        </section>
+
+        <!-- قسم رفع الملفات -->
+        <section class="upload-section" id="upload-section">
+            <div class="section-title">
+                <i class="fas fa-file-alt"></i>
+                <h3>رفع الملف أو رابط فيديو للحصول على تلخيص ذكي</h3>
+            </div>
+            
+            <div class="upload-options">
+                <div class="upload-option active" id="pdf-option">
+                    <i class="fas fa-file-pdf"></i>
+                    <h4>رفع ملف PDF</h4>
+                    <p>قم برفع ملف PDF لتلخيص محتواه تلقائيًا</p>
+                </div>
+                <div class="upload-option" id="video-option">
+                    <i class="fas fa-video"></i>
+                    <h4>رفع رابط فيديو</h4>
+                    <p>أدخل رابط فيديو من YouTube للحصول على تلخيص</p>
+                </div>
+                <div class="upload-option" id="text-option">
+                    <i class="fas fa-file-alt"></i>
+                    <h4>نص مباشر</h4>
+                    <p>الصق النص مباشرة للحصول على تلخيص فوري</p>
+                </div>
+            </div>
+            
+            <!-- قسم رفع PDF -->
+            <div id="pdf-upload-section">
+                <div class="upload-area" id="pdf-upload-area">
+                    <i class="fas fa-file-pdf"></i>
+                    <p>اسحب وأفلت ملف PDF هنا أو انقر للاختيار</p>
+                    <p class="file-types">يدعم الموقع: PDF فقط (حتى 10MB)</p>
+                </div>
+                
+                <div class="upload-progress" id="pdf-progress" style="display: none;">
+                    <div class="progress-container">
+                        <div class="progress-bar-upload" id="pdf-progress-bar">0%</div>
+                    </div>
+                    <p id="pdf-status">جارٍ رفع الملف...</p>
+                </div>
+                
+                <div class="pdf-preview" id="pdf-preview" style="display: none;">
+                    <iframe id="pdf-viewer" src=""></iframe>
+                </div>
+            </div>
+            
+            <!-- قسم رابط الفيديو -->
+            <div id="video-upload-section" style="display: none;">
+                <div class="upload-area" id="video-link-area">
+                    <i class="fas fa-video"></i>
+                    <p>أدخل رابط فيديو YouTube للحصول على تلخيص</p>
+                </div>
+                
+                <div class="video-link-input">
+                    <input type="text" id="video-link" placeholder="https://www.youtube.com/watch?v=...">
+                    <button class="btn btn-primary" id="process-video-btn"><i class="fas fa-play"></i> معالجة الفيديو</button>
+                </div>
+                
+                <div class="upload-progress" id="video-progress" style="display: none;">
+                    <div class="progress-container">
+                        <div class="progress-bar-upload" id="video-progress-bar">0%</div>
+                    </div>
+                    <p id="video-status">جارٍ تحليل الفيديو...</p>
+                </div>
+                
+                <div class="video-preview" id="video-preview" style="display: none;">
+                    <iframe id="video-player" src="" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <!-- قسم النص المباشر -->
+            <div id="text-upload-section" style="display: none;">
+                <div class="upload-area" id="text-input-area">
+                    <i class="fas fa-keyboard"></i>
+                    <p>الصق النص الذي تريد تلخيصه هنا</p>
+                </div>
+                
+                <textarea id="text-input" style="width: 100%; height: 200px; padding: 15px; border-radius: 10px; border: 1px solid #ddd; margin-top: 20px; font-family: 'Cairo', sans-serif;" placeholder="الصق نصك هنا..."></textarea>
+            </div>
+            
+            <div class="summary-options">
+                <div class="option-card active" data-type="short">
+                    <i class="fas fa-file-contract"></i>
+                    <h4>تلخيص قصير</h4>
+                    <p>النقاط الرئيسية فقط</p>
+                </div>
+                <div class="option-card" data-type="medium">
+                    <i class="fas fa-file-medical"></i>
+                    <h4>تلخيص متوسط</h4>
+                    <p>الأفكار الرئيسية مع بعض التفاصيل</p>
+                </div>
+                <div class="option-card" data-type="detailed">
+                    <i class="fas fa-file-signature"></i>
+                    <h4>تلخيص تفصيلي</h4>
+                    <p>جميع الأفكار مع أمثلة</p>
+                </div>
+                <div class="option-card" data-type="long">
+                    <i class="fas fa-file-alt"></i>
+                    <h4>تلخيص طويل</h4>
+                    <p>نص كامل مع إعادة صياغة</p>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="summarize-btn"><i class="fas fa-magic"></i> توليد التلخيص</button>
+                <button class="btn btn-warning" id="generate-questions-btn"><i class="fas fa-question"></i> إنشاء أسئلة</button>
+                <button class="btn btn-success" id="save-summary-btn"><i class="fas fa-save"></i> حفظ التلخيص</button>
+            </div>
+            
+            <div id="summary-result" style="margin-top: 25px; display: none;">
+                <div class="section-title">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>التلخيص الناتج</h3>
+                </div>
+                <div id="summary-text" style="background-color: #f8f9fa; padding: 20px; border-radius: 10px; border-right: 5px solid var(--success-color);">
+                    <!-- سيتم تعبئة التلخيص هنا -->
+                </div>
+                
+                <!-- قسم التلخيص الصوتي -->
+                <div class="audio-summary-section" id="audio-summary-section" style="display: none;">
+                    <div class="section-title">
+                        <i class="fas fa-volume-up"></i>
+                        <h4>التلخيص الصوتي</h4>
+                    </div>
+                    <p>استمع إلى التلخيص صوتيًا:</p>
+                    <div class="audio-controls">
+                        <button class="btn btn-primary" id="play-audio-btn">
+                            <i class="fas fa-play"></i> تشغيل
+                        </button>
+                        <button class="btn btn-secondary" id="pause-audio-btn">
+                            <i class="fas fa-pause"></i> إيقاف
+                        </button>
+                        <button class="btn btn-secondary" id="stop-audio-btn">
+                            <i class="fas fa-stop"></i> إيقاف كلي
+                        </button>
+                        <div class="progress-bar">
+                            <div class="progress" id="audio-progress"></div>
+                        </div>
+                        <span id="audio-time">0:00 / 0:00</span>
+                    </div>
+                    <p style="margin-top: 10px; font-size: 14px; color: #666;">
+                        <i class="fas fa-info-circle"></i> يمكنك تحميل التسجيل الصوتي بالنقر على زر "حفظ التسجيل الصوتي"
+                    </p>
+                    <button class="btn btn-success btn-sm" id="save-audio-btn" style="margin-top: 10px;">
+                        <i class="fas fa-download"></i> حفظ التسجيل الصوتي
+                    </button>
+                </div>
+                
+                <!-- قسم المشاركة -->
+                <div class="share-section" id="share-section" style="display: none;">
+                    <div class="section-title">
+                        <i class="fas fa-share-alt"></i>
+                        <h4>مشاركة التلخيص مع الزملاء</h4>
+                    </div>
+                    <p>شارك هذا التلخيص مع زملائك:</p>
+                    <div class="share-options">
+                        <button class="share-btn facebook" data-platform="facebook">
+                            <i class="fab fa-facebook-f"></i> فيسبوك
+                        </button>
+                        <button class="share-btn whatsapp" data-platform="whatsapp">
+                            <i class="fab fa-whatsapp"></i> واتساب
+                        </button>
+                        <button class="share-btn telegram" data-platform="telegram">
+                            <i class="fab fa-telegram"></i> تلغرام
+                        </button>
+                        <button class="share-btn email" data-platform="email">
+                            <i class="fas fa-envelope"></i> بريد إلكتروني
+                        </button>
+                        <button class="share-btn copy" id="copy-link-btn">
+                            <i class="fas fa-copy"></i> نسخ الرابط
+                        </button>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <input type="text" id="shareable-link" style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ddd;" readonly value="https://youssef-summary.com/share/abc123">
+                        <button class="btn btn-primary btn-sm" id="generate-new-link" style="margin-top: 10px;">
+                            <i class="fas fa-sync"></i> إنشاء رابط جديد
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم ملفاتي -->
+        <section class="my-files-section" id="my-files-section">
+            <div class="section-title">
+                <i class="fas fa-folder"></i>
+                <h3>ملفاتي المحفوظة</h3>
+            </div>
+            
+            <div id="files-container">
+                <p id="no-files-message">لا توجد ملفات محفوظة بعد. قم برفع ملف أولاً.</p>
+                <div class="files-grid" id="files-grid">
+                    <!-- سيتم تعبئة الملفات هنا -->
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الاختبارات -->
+        <section class="quiz-section" id="quiz-section">
+            <div class="quiz-header">
+                <div>
+                    <h3>اختبار المعلومات</h3>
+                    <div class="question-counter">السؤال 1 من 10</div>
+                </div>
+                <div class="timer" id="quiz-timer">10:00</div>
+            </div>
+            
+            <div class="question-card">
+                <div class="question-text" id="question-text">
+                    <!-- نص السؤال سيتم تعبئته -->
+                </div>
+                
+                <div class="options-container" id="options-container">
+                    <!-- الخيارات ستتم تعبئتها -->
+                </div>
+            </div>
+            
+            <div class="quiz-controls">
+                <button class="btn btn-secondary" id="prev-question-btn"><i class="fas fa-arrow-right"></i> السؤال السابق</button>
+                <div>
+                    <button class="btn btn-warning" id="highlight-btn"><i class="fas fa-highlighter"></i> تمييز</button>
+                    <button class="btn btn-success" id="next-question-btn">السؤال التالي <i class="fas fa-arrow-left"></i></button>
+                </div>
+                <button class="btn btn-primary" id="finish-quiz-btn">إنهاء الاختبار</button>
+            </div>
+        </section>
+
+        <!-- قسم النتائج -->
+        <section class="results-section" id="results-section">
+            <div class="section-title">
+                <i class="fas fa-chart-bar"></i>
+                <h3>نتيجة الاختبار</h3>
+            </div>
+            
+            <div class="score-circle">
+                <div class="score-inner">
+                    <span id="score-percentage">75%</span>
+                </div>
+            </div>
+            
+            <div class="results-details">
+                <div class="result-card">
+                    <h4>الدرجة الكلية</h4>
+                    <div class="stat-value" id="total-score">15/20</div>
+                </div>
+                <div class="result-card">
+                    <h4>الوقت المستغرق</h4>
+                    <div class="stat-value" id="time-taken">08:45</div>
+                </div>
+                <div class="result-card">
+                    <h4>التقييم</h4>
+                    <div class="stat-value" id="evaluation">جيد جدًا</div>
+                </div>
+                <div class="result-card">
+                    <h4>مقارنة بالمحاولة السابقة</h4>
+                    <div class="stat-value" id="comparison">+5%</div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="review-answers-btn"><i class="fas fa-redo"></i> مراجعة الإجابات</button>
+                <button class="btn btn-success" id="new-quiz-btn"><i class="fas fa-plus-circle"></i> اختبار جديد</button>
+                <button class="btn btn-secondary" id="save-results-btn"><i class="fas fa-download"></i> حفظ النتائج</button>
+            </div>
+        </section>
+
+        <!-- قسم الدردشة مع الذكاء الاصطناعي -->
+        <section class="ai-chat-section" id="ai-chat-section">
+            <div class="chat-header">
+                <div class="ai-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h3>دردشة مع مساعد يوسف الذكي</h3>
+                    <p>اطرح أي سؤال حول المحتوى الذي قمت بتلخيصه</p>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="message ai-message">
+                    <div class="message-content">
+                        مرحبًا! أنا مساعد يوسف الذكي. أنا هنا لمساعدتك في فهم المحتوى الذي قمت بتلخيصه والإجابة على أسئلتك. كيف يمكنني مساعدتك اليوم؟
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" id="chat-input" placeholder="اكتب رسالتك هنا...">
+                <button class="btn btn-primary" id="send-message-btn"><i class="fas fa-paper-plane"></i> إرسال</button>
+            </div>
+        </section>
+
+        <!-- لوحة التحكم -->
+        <section class="dashboard-section" id="dashboard-section">
+            <div class="section-title">
+                <i class="fas fa-tachometer-alt"></i>
+                <h3>لوحة تحكم المسؤول</h3>
+                <button class="btn btn-danger" id="logout-btn" style="margin-right: auto;">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+            
+            <!-- بيانات تسجيل الدخول للمسؤول -->
+            <div class="admin-credentials">
+                <h4><i class="fas fa-key"></i> بيانات تسجيل الدخول للمسؤول:</h4>
+                <p><strong>البريد الإلكتروني:</strong> admin@youssef.com</p>
+                <p><strong>كلمة المرور:</strong> youssef159368**</p>
+                <p style="font-size: 14px; color: #666; margin-top: 5px;">
+                    <i class="fas fa-info-circle"></i> استخدم هذه البيانات للدخول إلى لوحة التحكم
+                </p>
+            </div>
+            
+            <!-- إشعار تسجيل الدخول الناجح -->
+            <div id="admin-welcome" style="display: none; background-color: #d4edda; color: #155724; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #c3e6cb;">
+                <i class="fas fa-check-circle"></i> <strong>مرحبًا يا مسؤول!</strong> تم تسجيل دخولك بنجاح إلى لوحة التحكم.
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-users">157</div>
+                    <p>إجمالي المستخدمين</p>
+                    <button class="btn btn-sm btn-primary" onclick="viewUserList()">عرض القائمة</button>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-files">892</div>
+                    <p>الملفات المرفوعة</p>
+                    <button class="btn btn-sm btn-primary" onclick="viewFilesList()">إدارة الملفات</button>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-quizzes">1,245</div>
+                    <p>الاختبارات المكتملة</p>
+                    <button class="btn btn-sm btn-primary" onclick="viewQuizzesList()">عرض التقارير</button>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avg-score">78%</div>
+                    <p>متوسط الدرجات</p>
+                    <button class="btn btn-sm btn-primary" onclick="viewScoresReport()">تفاصيل الدرجات</button>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="manage-users-btn"><i class="fas fa-users-cog"></i> إدارة المستخدمين</button>
+                <button class="btn btn-warning" id="view-reports-btn"><i class="fas fa-chart-pie"></i> عرض التقارير</button>
+                <button class="btn btn-danger" id="admin-settings-btn"><i class="fas fa-cogs"></i> إعدادات المسؤول</button>
+            </div>
+            
+            <!-- قسم المستخدمين النشطين -->
+            <div style="margin-top: 30px;">
+                <div class="section-title">
+                    <i class="fas fa-user-check"></i>
+                    <h4>المستخدمون النشطون الآن</h4>
+                </div>
+                <div id="active-users-list" style="background-color: #f8f9fa; padding: 15px; border-radius: 10px;">
+                    <p>جارٍ تحميل قائمة المستخدمين النشطين...</p>
+                </div>
+            </div>
+            
+            <!-- قسم الملفات الأخيرة -->
+            <div style="margin-top: 30px;">
+                <div class="section-title">
+                    <i class="fas fa-file-upload"></i>
+                    <h4>آخر الملفات المرفوعة</h4>
+                </div>
+                <div id="recent-files" style="background-color: #f8f9fa; padding: 15px; border-radius: 10px;">
+                    <p>جارٍ تحميل قائمة الملفات...</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>عن الموقع</h3>
+                <p>موقع تلخيص النصوص الذكي يوفر أدوات متقدمة لتحليل النصوص وتلخيصها وإنشاء اختبارات تفاعلية لقياس الفهم.</p>
+                <p>مؤسس الموقع: <strong>Eng_Youssef Hassan</strong></p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#">كيفية الاستخدام</a></li>
+                    <li><a href="#">الأسعار</a></li>
+                    <li><a href="#">المساعدة والدعم</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>معلومات الاتصال</h3>
+                <div class="contact-info">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>01023155515</span>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-envelope"></i>
+                    <span>eng_youssef@example.com</span>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>مصر</span>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>مميزات الموقع</h3>
+                <ul>
+                    <li><a href="#">تلخيص تلقائي للنصوص</a></li>
+                    <li><a href="#">تلخيص صوتي</a></li>
+                    <li><a href="#">مشاركة مع الزملاء</a></li>
+                    <li><a href="#">اختبارات تفاعلية متنوعة</a></li>
+                    <li><a href="#">دردشة مع الذكاء الاصطناعي</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>جميع الحقوق محفوظة &copy; 2023 موقع تلخيص النصوص الذكي | تصميم وتطوير Eng_Youssef Hassan</p>
+        </div>
+    </footer>
+
+    <!-- نافذة تسجيل الدخول/التسجيل -->
+    <div class="login-modal" id="auth-modal">
+        <div class="login-form">
+            <button class="close-modal" id="close-auth-modal">&times;</button>
+            <h2 id="auth-modal-title">تسجيل الدخول</h2>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="login-tab">تسجيل الدخول</div>
+                <div class="auth-tab" id="register-tab">إنشاء حساب</div>
+            </div>
+            
+            <!-- نموذج تسجيل الدخول -->
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">البريد الإلكتروني</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">كلمة المرور</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <input type="checkbox" id="remember-me">
+                            <label for="remember-me" style="display: inline; font-weight: normal;">تذكرني</label>
+                        </div>
+                        <a href="#" id="forgot-password" style="color: var(--secondary-color); font-size: 14px;">نسيت كلمة المرور؟</a>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">تسجيل الدخول</button>
+            </form>
+            
+            <!-- نموذج إنشاء حساب -->
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="register-name">الاسم الكامل</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-email">البريد الإلكتروني</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password">كلمة المرور</label>
+                    <input type="password" id="register-password" required>
+                    <small style="color: #666;">يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-confirm-password">تأكيد كلمة المرور</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-type">نوع الحساب</label>
+                    <select id="register-type" style="width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #ddd;">
+                        <option value="student">طالب</option>
+                        <option value="teacher">معلم</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <input type="checkbox" id="terms-agreement" required>
+                    <label for="terms-agreement" style="display: inline; font-weight: normal;">
+                        أوافق على <a href="#" style="color: var(--secondary-color);">شروط الاستخدام</a> و <a href="#" style="color: var(--secondary-color);">سياسة الخصوصية</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="width: 100%;">إنشاء حساب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- منطقة الإشعارات -->
+    <div id="notification-area"></div>
+
+    <script>
+        // بيانات تسجيل الدخول الثابتة للمسؤول
+        const ADMIN_CREDENTIALS = {
+            email: "admin@youssef.com",
+            password: "youssef159368**"
+        };
+
+        // تخزين محلي للمستخدمين والملفات
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let userFiles = JSON.parse(localStorage.getItem('userFiles')) || {};
+
+        // عناصر DOM الرئيسية
+        const homeLink = document.getElementById('home-link');
+        const uploadLink = document.getElementById('upload-link');
+        const myFilesLink = document.getElementById('my-files-link');
+        const quizLink = document.getElementById('quiz-link');
+        const aiChatLink = document.getElementById('ai-chat-link');
+        const dashboardLink = document.getElementById('dashboard-link');
+        
+        const homeSection = document.getElementById('home-section');
+        const uploadSection = document.getElementById('upload-section');
+        const myFilesSection = document.getElementById('my-files-section');
+        const quizSection = document.getElementById('quiz-section');
+        const resultsSection = document.getElementById('results-section');
+        const aiChatSection = document.getElementById('ai-chat-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+        
+        const loginBtn = document.getElementById('login-btn');
+        const authModal = document.getElementById('auth-modal');
+        const closeAuthModal = document.getElementById('close-auth-modal');
+        const loginTab = document.getElementById('login-tab');
+        const registerTab = document.getElementById('register-tab');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userInfo = document.getElementById('user-info');
+        const userAvatar = document.getElementById('user-avatar');
+        const userEmail = document.getElementById('user-email');
+        
+        const startUploadBtn = document.getElementById('start-upload-btn');
+        
+        // خيارات الرفع
+        const pdfOption = document.getElementById('pdf-option');
+        const videoOption = document.getElementById('video-option');
+        const textOption = document.getElementById('text-option');
+        
+        const pdfUploadSection = document.getElementById('pdf-upload-section');
+        const videoUploadSection = document.getElementById('video-upload-section');
+        const textUploadSection = document.getElementById('text-upload-section');
+        
+        // رفع PDF
+        const pdfUploadArea = document.getElementById('pdf-upload-area');
+        const pdfProgress = document.getElementById('pdf-progress');
+        const pdfProgressBar = document.getElementById('pdf-progress-bar');
+        const pdfStatus = document.getElementById('pdf-status');
+        const pdfPreview = document.getElementById('pdf-preview');
+        const pdfViewer = document.getElementById('pdf-viewer');
+        
+        // ربط فيديو
+        const videoLink = document.getElementById('video-link');
+        const processVideoBtn = document.getElementById('process-video-btn');
+        const videoProgress = document.getElementById('video-progress');
+        const videoProgressBar = document.getElementById('video-progress-bar');
+        const videoStatus = document.getElementById('video-status');
+        const videoPreview = document.getElementById('video-preview');
+        const videoPlayer = document.getElementById('video-player');
+        
+        // نص مباشر
+        const textInputArea = document.getElementById('text-input-area');
+        const textInput = document.getElementById('text-input');
+        
+        // عناصر التلخيص
+        const summarizeBtn = document.getElementById('summarize-btn');
+        const generateQuestionsBtn = document.getElementById('generate-questions-btn');
+        const saveSummaryBtn = document.getElementById('save-summary-btn');
+        
+        const optionCards = document.querySelectorAll('.option-card');
+        const summaryResult = document.getElementById('summary-result');
+        const summaryText = document.getElementById('summary-text');
+        const audioSummarySection = document.getElementById('audio-summary-section');
+        const shareSection = document.getElementById('share-section');
+        
+        // ملفاتي
+        const filesContainer = document.getElementById('files-container');
+        const noFilesMessage = document.getElementById('no-files-message');
+        const filesGrid = document.getElementById('files-grid');
+        
+        // عناصر التلخيص الصوتي
+        const playAudioBtn = document.getElementById('play-audio-btn');
+        const pauseAudioBtn = document.getElementById('pause-audio-btn');
+        const stopAudioBtn = document.getElementById('stop-audio-btn');
+        const saveAudioBtn = document.getElementById('save-audio-btn');
+        const audioProgress = document.getElementById('audio-progress');
+        const audioTime = document.getElementById('audio-time');
+        
+        // عناصر المشاركة
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        const generateNewLinkBtn = document.getElementById('generate-new-link');
+        const shareableLink = document.getElementById('shareable-link');
+        const shareButtons = document.querySelectorAll('.share-btn');
+        
+        const languageSelector = document.getElementById('language-selector');
+        
+        // حالة التطبيق
+        let selectedUploadType = 'pdf';
+        let selectedSummaryType = 'short';
+        let currentQuestion = 1;
+        let totalQuestions = 10;
+        let quizTimeLeft = 600;
+        let quizTimerInterval = null;
+        let isExamMode = false;
+        let audioPlaying = false;
+        let audioCurrentTime = 0;
+        let audioDuration = 120;
+        let currentFile = null;
+        
+        // وظائف مساعدة
+        function showNotification(message, type = 'info') {
+            const notificationArea = document.getElementById('notification-area');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            notificationArea.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        function updateUserInterface() {
+            if (currentUser) {
+                // تحديث واجهة المستخدم للمستخدم المسجل دخوله
+                loginBtn.style.display = 'none';
+                userInfo.style.display = 'flex';
+                userAvatar.textContent = currentUser.name.charAt(0);
+                userEmail.textContent = currentUser.email;
+                
+                // تحديث زر تسجيل الدخول
+                if (currentUser.email === ADMIN_CREDENTIALS.email) {
+                    loginBtn.innerHTML = `<i class="fas fa-user-shield"></i> ${currentUser.name} (مسؤول)`;
+                    loginBtn.classList.remove('btn-secondary');
+                    loginBtn.classList.add('btn-danger');
+                } else {
+                    loginBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.name}`;
+                    loginBtn.classList.remove('btn-secondary');
+                    loginBtn.classList.add('btn-success');
+                }
+            } else {
+                // إعادة تعيين واجهة المستخدم
+                loginBtn.style.display = 'block';
+                userInfo.style.display = 'none';
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> تسجيل الدخول';
+                loginBtn.classList.remove('btn-danger', 'btn-success');
+                loginBtn.classList.add('btn-secondary');
+            }
+        }
+        
+        // إظهار وإخفاء الأقسام
+        function showSection(section) {
+            // إخفاء جميع الأقسام أولاً
+            homeSection.style.display = 'none';
+            uploadSection.style.display = 'none';
+            myFilesSection.style.display = 'none';
+            quizSection.style.display = 'none';
+            resultsSection.style.display = 'none';
+            aiChatSection.style.display = 'none';
+            dashboardSection.style.display = 'none';
+            
+            // إظهار القسم المطلوب
+            section.style.display = 'block';
+            
+            // إذا كان قسم ملفاتي، قم بتحميل الملفات
+            if (section === myFilesSection) {
+                loadUserFiles();
+            }
+            
+            // إذا كان قسم الاختبارات، ابدأ المؤقت
+            if (section === quizSection && !quizTimerInterval) {
+                startQuizTimer();
+            } else if (section !== quizSection && quizTimerInterval) {
+                clearInterval(quizTimerInterval);
+                quizTimerInterval = null;
+            }
+        }
+        
+        // أحداث التنقل
+        homeLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(homeSection);
+        });
+        
+        uploadLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (currentUser) {
+                showSection(uploadSection);
+            } else {
+                showNotification('يرجى تسجيل الدخول أولاً لرفع الملفات', 'error');
+                showAuthModal();
+            }
+        });
+        
+        myFilesLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (currentUser) {
+                showSection(myFilesSection);
+            } else {
+                showNotification('يرجى تسجيل الدخول أولاً لعرض ملفاتك', 'error');
+                showAuthModal();
+            }
+        });
+        
+        quizLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (currentUser) {
+                showSection(quizSection);
+                loadQuizQuestion();
+            } else {
+                showNotification('يرجى تسجيل الدخول أولاً للوصول إلى الاختبارات', 'error');
+                showAuthModal();
+            }
+        });
+        
+        aiChatLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(aiChatSection);
+        });
+        
+        dashboardLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (currentUser && currentUser.email === ADMIN_CREDENTIALS.email) {
+                showSection(dashboardSection);
+                document.getElementById('admin-welcome').style.display = 'block';
+                loadAdminDashboard();
+            } else {
+                showNotification('يجب أن تكون مسؤولاً للوصول إلى لوحة التحكم', 'error');
+                if (!currentUser) {
+                    showAuthModal();
+                }
+            }
+        });
+        
+        startUploadBtn.addEventListener('click', () => {
+            showSection(uploadSection);
+        });
+        
+        // نافذة المصادقة
+        function showAuthModal() {
+            authModal.style.display = 'flex';
+        }
+        
+        closeAuthModal.addEventListener('click', () => {
+            authModal.style.display = 'none';
+        });
+        
+        // التبديل بين تسجيل الدخول والتسجيل
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            document.getElementById('login-form').classList.add('active');
+            document.getElementById('register-form').classList.remove('active');
+            document.getElementById('auth-modal-title').textContent = 'تسجيل الدخول';
+        });
+        
+        registerTab.addEventListener('click', () => {
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            document.getElementById('register-form').classList.add('active');
+            document.getElementById('login-form').classList.remove('active');
+            document.getElementById('auth-modal-title').textContent = 'إنشاء حساب';
+        });
+        
+        // تسجيل الدخول
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // التحقق من بيانات المسؤول
+            if (email === ADMIN_CREDENTIALS.email && password === ADMIN_CREDENTIALS.password) {
+                currentUser = {
+                    name: "مسؤول النظام",
+                    email: email,
+                    type: 'admin'
+                };
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // إغلاق النافذة
+                authModal.style.display = 'none';
+                
+                // تحديث واجهة المستخدم
+                updateUserInterface();
+                
+                // عرض رسالة ترحيب
+                showNotification('تم تسجيل الدخول بنجاح كمسؤول!', 'success');
+            } else {
+                // البحث عن المستخدم في قاعدة البيانات المحلية
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    // إغلاق النافذة
+                    authModal.style.display = 'none';
+                    
+                    // تحديث واجهة المستخدم
+                    updateUserInterface();
+                    
+                    // عرض رسالة ترحيب
+                    showNotification(`مرحبًا ${user.name}! تم تسجيل دخولك بنجاح`, 'success');
+                } else {
+                    showNotification('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+                }
+            }
+        });
+        
+        // إنشاء حساب جديد
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const type = document.getElementById('register-type').value;
+            
+            // التحقق من صحة البيانات
+            if (password !== confirmPassword) {
+                showNotification('كلمة المرور وتأكيدها غير متطابقين', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showNotification('كلمة المرور يجب أن تكون 8 أحرف على الأقل', 'error');
+                return;
+            }
+            
+            // التحقق من عدم وجود مستخدم بنفس البريد الإلكتروني
+            if (users.find(u => u.email === email)) {
+                showNotification('هذا البريد الإلكتروني مستخدم بالفعل', 'error');
+                return;
+            }
+            
+            // إنشاء مستخدم جديد
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                type: type,
+                createdAt: new Date().toISOString()
+            };
+            
+            // حفظ المستخدم في قاعدة البيانات المحلية
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // تسجيل الدخول تلقائيًا
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // إغلاق النافذة
+            authModal.style.display = 'none';
+            
+            // تحديث واجهة المستخدم
+            updateUserInterface();
+            
+            // عرض رسالة ترحيب
+            showNotification(`مرحبًا ${name}! تم إنشاء حسابك بنجاح`, 'success');
+        });
+        
+        // تسجيل الخروج
+        logoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            
+            updateUserInterface();
+            
+            document.getElementById('admin-welcome').style.display = 'none';
+            
+            showNotification('تم تسجيل الخروج بنجاح', 'info');
+            showSection(homeSection);
+        });
+        
+        // اختيار نوع الرفع
+        pdfOption.addEventListener('click', () => {
+            pdfOption.classList.add('active');
+            videoOption.classList.remove('active');
+            textOption.classList.remove('active');
+            
+            pdfUploadSection.style.display = 'block';
+            videoUploadSection.style.display = 'none';
+            textUploadSection.style.display = 'none';
+            
+            selectedUploadType = 'pdf';
+        });
+        
+        videoOption.addEventListener('click', () => {
+            videoOption.classList.add('active');
+            pdfOption.classList.remove('active');
+            textOption.classList.remove('active');
+            
+            videoUploadSection.style.display = 'block';
+            pdfUploadSection.style.display = 'none';
+            textUploadSection.style.display = 'none';
+            
+            selectedUploadType = 'video';
+        });
+        
+        textOption.addEventListener('click', () => {
+            textOption.classList.add('active');
+            pdfOption.classList.remove('active');
+            videoOption.classList.remove('active');
+            
+            textUploadSection.style.display = 'block';
+            pdfUploadSection.style.display = 'none';
+            videoUploadSection.style.display = 'none';
+            
+            selectedUploadType = 'text';
+        });
+        
+        // اختيار نوع التلخيص
+        optionCards.forEach(card => {
+            card.addEventListener('click', () => {
+                optionCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                selectedSummaryType = card.getAttribute('data-type');
+            });
+        });
+        
+        // محاكاة رفع ملف PDF
+        pdfUploadArea.addEventListener('click', () => {
+            // محاكاة اختيار ملف
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = '.pdf';
+            
+            fileInput.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.size > 10 * 1024 * 1024) {
+                        showNotification('حجم الملف يجب أن يكون أقل من 10MB', 'error');
+                        return;
+                    }
+                    
+                    if (file.type !== 'application/pdf') {
+                        showNotification('الرجاء اختيار ملف PDF فقط', 'error');
+                        return;
+                    }
+                    
+                    // عرض شريط التقدم
+                    pdfProgress.style.display = 'block';
+                    let progress = 0;
+                    
+                    const interval = setInterval(() => {
+                        progress += 10;
+                        pdfProgressBar.style.width = `${progress}%`;
+                        pdfProgressBar.textContent = `${progress}%`;
+                        pdfStatus.textContent = `جارٍ رفع الملف... ${progress}%`;
+                        
+                        if (progress >= 100) {
+                            clearInterval(interval);
+                            pdfStatus.textContent = 'تم رفع الملف بنجاح!';
+                            
+                            // محاكاة معاينة PDF
+                            setTimeout(() => {
+                                pdfPreview.style.display = 'block';
+                                // في التطبيق الحقيقي، هنا سيتم عرض PDF
+                                // للمحاكاة، سنستخدم PDF عينة
+                                pdfViewer.src = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
+                                
+                                // حفظ الملف مؤقتًا
+                                currentFile = {
+                                    name: file.name,
+                                    type: 'pdf',
+                                    size: (file.size / (1024 * 1024)).toFixed(2) + ' MB',
+                                    date: new Date().toLocaleDateString('ar-EG'),
+                                    content: 'ملف PDF محمل بنجاح'
+                                };
+                                
+                                showNotification('تم رفع ملف PDF بنجاح!', 'success');
+                            }, 500);
+                        }
+                    }, 200);
+                }
+            };
+            
+            fileInput.click();
+        });
+        
+        // معالجة رابط الفيديو
+        processVideoBtn.addEventListener('click', () => {
+            const link = videoLink.value.trim();
+            
+            if (!link) {
+                showNotification('الرجاء إدخال رابط فيديو', 'error');
+                return;
+            }
+            
+            // التحقق من أن الرابط هو رابط YouTube
+            const youtubeRegex = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.?be)\/.+$/;
+            if (!youtubeRegex.test(link)) {
+                showNotification('الرجاء إدخال رابط YouTube صحيح', 'error');
+                return;
+            }
+            
+            // استخراج معرف الفيديو من الرابط
+            let videoId = '';
+            if (link.includes('youtu.be/')) {
+                videoId = link.split('youtu.be/')[1];
+            } else if (link.includes('v=')) {
+                videoId = link.split('v=')[1];
+                const ampersandPosition = videoId.indexOf('&');
+                if (ampersandPosition !== -1) {
+                    videoId = videoId.substring(0, ampersandPosition);
+                }
+            }
+            
+            if (!videoId) {
+                showNotification('تعذر استخراج معرف الفيديو من الرابط', 'error');
+                return;
+            }
+            
+            // عرض شريط التقدم
+            videoProgress.style.display = 'block';
+            let progress = 0;
+            
+            const interval = setInterval(() => {
+                progress += 10;
+                videoProgressBar.style.width = `${progress}%`;
+                videoProgressBar.textContent = `${progress}%`;
+                videoStatus.textContent = `جارٍ تحليل الفيديو... ${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    videoStatus.textContent = 'تم تحليل الفيديو بنجاح!';
+                    
+                    // عرض معاينة الفيديو
+                    setTimeout(() => {
+                        videoPreview.style.display = 'block';
+                        videoPlayer.src = `https://www.youtube.com/embed/${videoId}`;
+                        
+                        // حفظ الفيديو مؤقتًا
+                        currentFile = {
+                            name: `فيديو YouTube - ${videoId}`,
+                            type: 'video',
+                            url: link,
+                            date: new Date().toLocaleDateString('ar-EG'),
+                            content: 'فيديو YouTube محمل بنجاح'
+                        };
+                        
+                        showNotification('تم تحليل رابط الفيديو بنجاح!', 'success');
+                    }, 500);
+                }
+            }, 200);
+        });
+        
+        // معالجة النص المباشر
+        textInputArea.addEventListener('click', () => {
+            textInput.focus();
+        });
+        
+        // توليد التلخيص
+        summarizeBtn.addEventListener('click', () => {
+            // التحقق من وجود محتوى
+            if (selectedUploadType === 'pdf' && !currentFile) {
+                showNotification('الرجاء رفع ملف PDF أولاً', 'error');
+                return;
+            }
+            
+            if (selectedUploadType === 'video' && !currentFile) {
+                showNotification('الرجاء إدخال رابط فيديو صحيح أولاً', 'error');
+                return;
+            }
+            
+            if (selectedUploadType === 'text' && !textInput.value.trim()) {
+                showNotification('الرجاء إدخال نص لتلخيصه', 'error');
+                return;
+            }
+            
+            // محاكاة وقت التحميل
+            summarizeBtn.innerHTML = '<span class="loading"></span> جاري التلخيص...';
+            summarizeBtn.disabled = true;
+            
+            setTimeout(() => {
+                summarizeBtn.innerHTML = '<i class="fas fa-magic"></i> توليد التلخيص';
+                summarizeBtn.disabled = false;
+                
+                // تحديد نوع المحتوى
+                let contentType = '';
+                if (selectedUploadType === 'pdf') {
+                    contentType = 'ملف PDF';
+                } else if (selectedUploadType === 'video') {
+                    contentType = 'فيديو YouTube';
+                } else {
+                    contentType = 'نص مباشر';
+                }
+                
+                // عرض التلخيص النموذجي
+                summaryText.innerHTML = `
+                    <h4>تلخيص ${selectedSummaryType === 'short' ? 'قصير' : selectedSummaryType === 'medium' ? 'متوسط' : selectedSummaryType === 'detailed' ? 'تفصيلي' : 'طويل'} لـ ${contentType}:</h4>
+                    <p>هذا مثال على تلخيص ${selectedSummaryType === 'short' ? 'قصير' : selectedSummaryType === 'medium' ? 'متوسط' : selectedSummaryType === 'detailed' ? 'تفصيلي' : 'طويل'} تم إنشاؤه تلقائيًا.</p>
+                    
+                    ${selectedSummaryType !== 'short' ? '<p>النقاط الرئيسية التي تم استخلاصها:</p><ul><li>النقطة الأولى المهمة في المحتوى</li><li>النقطة الثانية الأساسية</li><li>الاستنتاج الرئيسي من المحتوى</li></ul>' : ''}
+                    
+                    ${selectedSummaryType === 'detailed' || selectedSummaryType === 'long' ? '<p>تفاصيل إضافية حول المحتوى:</p><p>هذا القسم يحتوي على مزيد من التفاصيل والأمثلة المستخلصة من المحتوى الأصلي لتوضيح الأفكار الرئيسية.</p>' : ''}
+                    
+                    ${selectedSummaryType === 'long' ? '<p>هذا القسم الإضافي يحتوي على إعادة صياغة كاملة للمحتوى مع الحفاظ على جميع الأفكار الرئيسية والتفاصيل المهمة.</p>' : ''}
+                `;
+                
+                summaryResult.style.display = 'block';
+                audioSummarySection.style.display = 'block';
+                shareSection.style.display = 'block';
+                
+                // تمرير إلى الأعلى لرؤية التلخيص
+                summaryResult.scrollIntoView({ behavior: 'smooth' });
+                
+                showNotification('تم إنشاء التلخيص بنجاح!', 'success');
+            }, 1500);
+        });
+        
+        // إنشاء أسئلة
+        generateQuestionsBtn.addEventListener('click', () => {
+            if (!summaryResult.style.display || summaryResult.style.display === 'none') {
+                showNotification('يرجى إنشاء التلخيص أولاً قبل إنشاء الأسئلة', 'error');
+                return;
+            }
+            
+            // محاكاة وقت التحميل
+            generateQuestionsBtn.innerHTML = '<span class="loading"></span> جاري إنشاء الأسئلة...';
+            generateQuestionsBtn.disabled = true;
+            
+            setTimeout(() => {
+                generateQuestionsBtn.innerHTML = '<i class="fas fa-question"></i> إنشاء أسئلة';
+                generateQuestionsBtn.disabled = false;
+                
+                // الانتقال إلى قسم الاختبارات
+                showSection(quizSection);
+                loadQuizQuestion();
+                
+                showNotification('تم إنشاء الأسئلة بنجاح!', 'success');
+            }, 2000);
+        });
+        
+        // حفظ التلخيص
+        saveSummaryBtn.addEventListener('click', () => {
+            if (!summaryResult.style.display || summaryResult.style.display === 'none') {
+                showNotification('لا يوجد تلخيص لحفظه', 'error');
+                return;
+            }
+            
+            if (!currentUser) {
+                showNotification('يرجى تسجيل الدخول لحفظ التلخيص', 'error');
+                showAuthModal();
+                return;
+            }
+            
+            // حفظ التلخيص في الملفات المحلية
+            const fileData = {
+                id: Date.now(),
+                name: `تلخيص ${selectedSummaryType} - ${new Date().toLocaleDateString('ar-EG')}`,
+                type: selectedUploadType,
+                summaryType: selectedSummaryType,
+                content: summaryText.innerHTML,
+                date: new Date().toLocaleDateString('ar-EG'),
+                time: new Date().toLocaleTimeString('ar-EG')
+            };
+            
+            // إضافة الملف إلى ملفات المستخدم
+            if (!userFiles[currentUser.email]) {
+                userFiles[currentUser.email] = [];
+            }
+            
+            userFiles[currentUser.email].push(fileData);
+            localStorage.setItem('userFiles', JSON.stringify(userFiles));
+            
+            // تحديث زر الحفظ
+            saveSummaryBtn.innerHTML = '<i class="fas fa-check"></i> تم الحفظ';
+            saveSummaryBtn.classList.remove('btn-success');
+            saveSummaryBtn.classList.add('btn-secondary');
+            
+            setTimeout(() => {
+                saveSummaryBtn.innerHTML = '<i class="fas fa-save"></i> حفظ التلخيص';
+                saveSummaryBtn.classList.remove('btn-secondary');
+                saveSummaryBtn.classList.add('btn-success');
+                showNotification('تم حفظ التلخيص بنجاح في ملفاتك', 'success');
+            }, 2000);
+        });
+        
+        // تحميل ملفات المستخدم
+        function loadUserFiles() {
+            if (!currentUser) {
+                filesGrid.innerHTML = '<p>يرجى تسجيل الدخول لعرض ملفاتك</p>';
+                return;
+            }
+            
+            const files = userFiles[currentUser.email] || [];
+            
+            if (files.length === 0) {
+                noFilesMessage.style.display = 'block';
+                filesGrid.innerHTML = '';
+            } else {
+                noFilesMessage.style.display = 'none';
+                
+                filesGrid.innerHTML = files.map(file => `
+                    <div class="file-card">
+                        <div class="file-icon">
+                            ${file.type === 'pdf' ? '<i class="fas fa-file-pdf"></i>' : 
+                              file.type === 'video' ? '<i class="fas fa-video"></i>' : 
+                              '<i class="fas fa-file-alt"></i>'}
+                        </div>
+                        <div class="file-name">${file.name}</div>
+                        <div class="file-date">${file.date} - ${file.time}</div>
+                        <div style="margin-top: 10px; display: flex; gap: 5px;">
+                            <button class="btn btn-sm btn-primary" onclick="viewFile(${file.id})">
+                                <i class="fas fa-eye"></i> عرض
+                            </button>
+                            <button class="btn btn-sm btn-success" onclick="downloadFile(${file.id})">
+                                <i class="fas fa-download"></i> تحميل
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteFile(${file.id})">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        // وظائف إدارة الملفات
+        function viewFile(fileId) {
+            const files = userFiles[currentUser.email] || [];
+            const file = files.find(f => f.id === fileId);
+            
+            if (file) {
+                // عرض التلخيص
+                summaryText.innerHTML = file.content;
+                summaryResult.style.display = 'block';
+                audioSummarySection.style.display = 'block';
+                shareSection.style.display = 'block';
+                
+                // الانتقال إلى قسم التلخيص
+                showSection(uploadSection);
+                summaryResult.scrollIntoView({ behavior: 'smooth' });
+                
+                showNotification(`تم عرض ملف: ${file.name}`, 'success');
+            }
+        }
+        
+        function downloadFile(fileId) {
+            const files = userFiles[currentUser.email] || [];
+            const file = files.find(f => f.id === fileId);
+            
+            if (file) {
+                // محاكاة تحميل الملف
+                showNotification(`جارٍ تحميل ملف: ${file.name}`, 'info');
+                
+                setTimeout(() => {
+                    showNotification(`تم تحميل ملف: ${file.name}`, 'success');
+                }, 1000);
+            }
+        }
+        
+        function deleteFile(fileId) {
+            if (confirm('هل أنت متأكد من حذف هذا الملف؟')) {
+                const files = userFiles[currentUser.email] || [];
+                userFiles[currentUser.email] = files.filter(f => f.id !== fileId);
+                localStorage.setItem('userFiles', JSON.stringify(userFiles));
+                
+                loadUserFiles();
+                showNotification('تم حذف الملف بنجاح', 'success');
+            }
+        }
+        
+        // وظائف التلخيص الصوتي
+        function updateAudioProgress() {
+            if (audioPlaying) {
+                audioCurrentTime++;
+                if (audioCurrentTime > audioDuration) {
+                    audioCurrentTime = 0;
+                    audioPlaying = false;
+                    playAudioBtn.innerHTML = '<i class="fas fa-play"></i> تشغيل';
+                }
+                
+                const progressPercent = (audioCurrentTime / audioDuration) * 100;
+                audioProgress.style.width = `${progressPercent}%`;
+                
+                const currentTimeFormatted = formatTime(audioCurrentTime);
+                const durationFormatted = formatTime(audioDuration);
+                audioTime.textContent = `${currentTimeFormatted} / ${durationFormatted}`;
+                
+                if (audioPlaying) {
+                    setTimeout(updateAudioProgress, 1000);
+                }
+            }
+        }
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        playAudioBtn.addEventListener('click', () => {
+            if (!audioPlaying) {
+                audioPlaying = true;
+                playAudioBtn.innerHTML = '<i class="fas fa-pause"></i> إيقاف';
+                updateAudioProgress();
+                showNotification('جاري تشغيل التلخيص الصوتي...', 'info');
+            } else {
+                audioPlaying = false;
+                playAudioBtn.innerHTML = '<i class="fas fa-play"></i> تشغيل';
+                showNotification('تم إيقاف التشغيل مؤقتًا', 'info');
+            }
+        });
+        
+        pauseAudioBtn.addEventListener('click', () => {
+            audioPlaying = false;
+            playAudioBtn.innerHTML = '<i class="fas fa-play"></i> تشغيل';
+            showNotification('تم إيقاف التشغيل مؤقتًا', 'info');
+        });
+        
+        stopAudioBtn.addEventListener('click', () => {
+            audioPlaying = false;
+            audioCurrentTime = 0;
+            audioProgress.style.width = '0%';
+            audioTime.textContent = '0:00 / 2:00';
+            playAudioBtn.innerHTML = '<i class="fas fa-play"></i> تشغيل';
+            showNotification('تم إيقاف التشغيل', 'info');
+        });
+        
+        saveAudioBtn.addEventListener('click', () => {
+            saveAudioBtn.innerHTML = '<span class="loading"></span> جاري التحميل...';
+            setTimeout(() => {
+                saveAudioBtn.innerHTML = '<i class="fas fa-download"></i> حفظ التسجيل الصوتي';
+                showNotification('تم تحميل التسجيل الصوتي بنجاح', 'success');
+            }, 1500);
+        });
+        
+        // وظائف المشاركة
+        copyLinkBtn.addEventListener('click', () => {
+            shareableLink.select();
+            document.execCommand('copy');
+            showNotification('تم نسخ الرابط إلى الحافظة', 'success');
+        });
+        
+        generateNewLinkBtn.addEventListener('click', () => {
+            const newId = Math.random().toString(36).substring(2, 8);
+            shareableLink.value = `https://youssef-summary.com/share/${newId}`;
+            showNotification('تم إنشاء رابط مشاركة جديد', 'success');
+        });
+        
+        shareButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const platform = this.getAttribute('data-platform') || this.id;
+                
+                const messages = {
+                    'facebook': 'تم فتح نافذة المشاركة على فيسبوك',
+                    'whatsapp': 'جاري فتح واتساب للمشاركة...',
+                    'telegram': 'جاري فتح تلغرام للمشاركة...',
+                    'email': 'جاري فتح بريدك الإلكتروني...',
+                    'copy': 'تم نسخ الرابط إلى الحافظة'
+                };
+                
+                showNotification(messages[platform] || 'جاري المشاركة...', 'info');
+            });
+        });
+        
+        // وظائف الاختبار
+        function loadQuizQuestion() {
+            // محاكاة تحميل السؤال
+            document.getElementById('question-text').innerHTML = `
+                <p>هذا سؤال نموذجي رقم ${currentQuestion} من أصل ${totalQuestions}. في التطبيق الحقيقي، سيتم إنشاء الأسئلة تلقائيًا بناءً على محتوى النص الذي تم تلخيصه.</p>
+                
+                <p>ما هي النقطة الرئيسية التي تم تناولها في النص الذي تم تلخيصه؟</p>
+            `;
+            
+            // تحديث عداد الأسئلة
+            document.querySelector('.question-counter').textContent = `السؤال ${currentQuestion} من ${totalQuestions}`;
+            
+            // إنشاء خيارات
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            const options = [
+                'النقطة الأولى المهمة في النص',
+                'النقطة الثانية الأساسية',
+                'الاستنتاج الرئيسي من المحتوى',
+                'جميع ما سبق'
+            ];
+            
+            options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <span>${String.fromCharCode(1571 + index)}. </span>${option}
+                `;
+                
+                // محاكاة اختيار إجابة
+                optionElement.addEventListener('click', () => {
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    optionElement.classList.add('selected');
+                });
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // تحديث أزرار التنقل
+            prevQuestionBtn.disabled = currentQuestion === 1;
+            nextQuestionBtn.disabled = currentQuestion === totalQuestions;
+        }
+        
+        function startQuizTimer() {
+            quizTimerInterval = setInterval(() => {
+                quizTimeLeft--;
+                
+                const minutes = Math.floor(quizTimeLeft / 60);
+                const seconds = quizTimeLeft % 60;
+                
+                quizTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (quizTimeLeft <= 0) {
+                    clearInterval(quizTimerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+        
+        prevQuestionBtn.addEventListener('click', () => {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                loadQuizQuestion();
+            }
+        });
+        
+        nextQuestionBtn.addEventListener('click', () => {
+            if (currentQuestion < totalQuestions) {
+                currentQuestion++;
+                loadQuizQuestion();
+            }
+        });
+        
+        finishQuizBtn.addEventListener('click', finishQuiz);
+        
+        function finishQuiz() {
+            clearInterval(quizTimerInterval);
+            
+            // محاكاة تصحيح الاختبار
+            const scorePercentage = Math.floor(Math.random() * 30) + 70; // درجة بين 70 و 100
+            const totalScore = `${Math.floor(scorePercentage * 20 / 100)}/20`;
+            const timeTaken = `08:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}`;
+            
+            // تحديث النتائج
+            document.getElementById('score-percentage').textContent = `${scorePercentage}%`;
+            document.getElementById('total-score').textContent = totalScore;
+            document.getElementById('time-taken').textContent = timeTaken;
+            document.getElementById('evaluation').textContent = 
+                scorePercentage >= 90 ? 'ممتاز' : 
+                scorePercentage >= 80 ? 'جيد جدًا' : 
+                scorePercentage >= 70 ? 'جيد' : 
+                scorePercentage >= 60 ? 'مقبول' : 'ضعيف';
+            
+            document.getElementById('comparison').textContent = 
+                scorePercentage >= 85 ? '+5%' : 
+                scorePercentage >= 75 ? '+2%' : 
+                scorePercentage >= 65 ? '-1%' : '-5%';
+            
+            // إظهار قسم النتائج
+            showSection(resultsSection);
+            showNotification('تم إنهاء الاختبار بنجاح!', 'success');
+        }
+        
+        // تمييز النص
+        highlightBtn.addEventListener('click', () => {
+            const selection = window.getSelection();
+            if (selection.toString().length > 0) {
+                const range = selection.getRangeAt(0);
+                const highlight = document.createElement('span');
+                highlight.className = 'highlight';
+                highlight.textContent = selection.toString();
+                range.deleteContents();
+                range.insertNode(highlight);
+                
+                // إعادة تعيين التحديد
+                selection.removeAllRanges();
+                
+                showNotification('تم تمييز النص المحدد', 'success');
+            } else {
+                showNotification('يرجى تحديد نص لتمييزه', 'error');
+            }
+        });
+        
+        // الدردشة مع الذكاء الاصطناعي
+        sendMessageBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            // إضافة رسالة المستخدم
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user-message';
+            userMessage.innerHTML = `<div class="message-content">${message}</div>`;
+            chatMessages.appendChild(userMessage);
+            
+            // مسح حقل الإدخال
+            chatInput.value = '';
+            
+            // تمرير إلى الأسفل
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // محاكاة رد الذكاء الاصطناعي
+            setTimeout(() => {
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'message ai-message';
+                
+                const responses = [
+                    "هذا سؤال جيد! بناءً على النص الذي قمت بتلخيصه، يمكنني القول أن النقطة الرئيسية هي...",
+                    "شكرًا لسؤالك. حسب تحليلي للنص، فإن الأفكار الأساسية التي يمكن استخلاصها هي...",
+                    "لقد تناول النص عدة نقاط مهمة، وأهمها في رأيي هي...",
+                    "بناءً على التلخيص الذي قمت به، أعتقد أن الإجابة على سؤالك هي...",
+                    "هذا موضوع مثير للاهتمام. من خلال النص الذي قرأته، يمكنني أن أقدم لك المزيد من التوضيح حول..."
+                ];
+                
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                
+                aiMessage.innerHTML = `<div class="message-content">${randomResponse}</div>`;
+                chatMessages.appendChild(aiMessage);
+                
+                // تمرير إلى الأسفل
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+        
+        // تبديل اللغة
+        languageSelector.addEventListener('change', (e) => {
+            const lang = e.target.value;
+            if (lang === 'en') {
+                document.body.dir = 'ltr';
+                document.querySelector('.logo h1').innerHTML = 'Smart Text <span>Summarization</span>';
+                document.title = 'Smart Text Summarization - Eng_Youssef Hassan';
+                showNotification('Language switched to English. Note: Full translation would be implemented in a real application.', 'info');
+            } else {
+                document.body.dir = 'rtl';
+                document.querySelector('.logo h1').innerHTML = 'موقع <span>تلخيص النصوص الذكي</span>';
+                document.title = 'موقع تلخيص النصوص الذكي - Eng_Youssef Hassan';
+                showNotification('تم التبديل إلى اللغة العربية', 'info');
+            }
+        });
+        
+        // وظائف لوحة التحكم
+        function loadAdminDashboard() {
+            // تحديث الإحصائيات
+            const stats = {
+                users: users.length,
+                files: Object.values(userFiles).reduce((total, files) => total + files.length, 0),
+                quizzes: 1245,
+                score: Math.floor(Math.random() * 20) + 70
+            };
+            
+            document.getElementById('total-users').textContent = stats.users;
+            document.getElementById('total-files').textContent = stats.files;
+            document.getElementById('total-quizzes').textContent = stats.quizzes;
+            document.getElementById('avg-score').textContent = `${stats.score}%`;
+            
+            // تحميل المستخدمين النشطين
+            const activeUsersList = document.getElementById('active-users-list');
+            const activeUsers = users.slice(0, Math.min(5, users.length));
+            
+            activeUsersList.innerHTML = `
+                <p><strong>عدد المستخدمين النشطين:</strong> ${users.length}</p>
+                <ul style="margin-top: 10px; padding-right: 15px;">
+                    ${activeUsers.map(user => `<li>${user.name} (${user.email})</li>`).join('')}
+                </ul>
+            `;
+            
+            // تحميل الملفات الأخيرة
+            const recentFiles = document.getElementById('recent-files');
+            const allFiles = [];
+            
+            Object.keys(userFiles).forEach(email => {
+                userFiles[email].forEach(file => {
+                    allFiles.push({
+                        ...file,
+                        userEmail: email
+                    });
+                });
+            });
+            
+            // ترتيب الملفات حسب التاريخ (الأحدث أولاً)
+            allFiles.sort((a, b) => b.id - a.id);
+            const recentFilesList = allFiles.slice(0, 5);
+            
+            recentFiles.innerHTML = `
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #e9ecef;">
+                            <th style="padding: 8px; text-align: right;">اسم الملف</th>
+                            <th style="padding: 8px; text-align: center;">النوع</th>
+                            <th style="padding: 8px; text-align: center;">المستخدم</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${recentFilesList.map(file => `
+                            <tr style="border-bottom: 1px solid #dee2e6;">
+                                <td style="padding: 8px;">${file.name}</td>
+                                <td style="padding: 8px; text-align: center;">
+                                    ${file.type === 'pdf' ? 'PDF' : 
+                                      file.type === 'video' ? 'فيديو' : 'نص'}
+                                </td>
+                                <td style="padding: 8px; text-align: center;">${file.userEmail}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+        
+        // وظائف لوحة التحكم
+        function viewUserList() {
+            showNotification('جارٍ تحميل قائمة المستخدمين...', 'info');
+            setTimeout(() => {
+                showNotification('تم فتح قائمة المستخدمين', 'success');
+            }, 1000);
+        }
+        
+        function viewFilesList() {
+            showNotification('جارٍ تحميل قائمة الملفات...', 'info');
+            setTimeout(() => {
+                showNotification('تم فتح قائمة الملفات', 'success');
+            }, 1000);
+        }
+        
+        function viewQuizzesList() {
+            showNotification('جارٍ تحميل تقارير الاختبارات...', 'info');
+            setTimeout(() => {
+                showNotification('تم فتح تقارير الاختبارات', 'success');
+            }, 1000);
+        }
+        
+        function viewScoresReport() {
+            showNotification('جارٍ تحميل تقرير الدرجات...', 'info');
+            setTimeout(() => {
+                showNotification('تم فتح تقرير الدرجات', 'success');
+            }, 1000);
+        }
+        
+        document.getElementById('manage-users-btn').addEventListener('click', viewUserList);
+        document.getElementById('view-reports-btn').addEventListener('click', viewQuizzesList);
+        document.getElementById('admin-settings-btn').addEventListener('click', () => {
+            showNotification('جارٍ فتح إعدادات المسؤول...', 'info');
+        });
+        
+        // جرب العرض التوضيحي
+        document.getElementById('try-demo-btn').addEventListener('click', () => {
+            showNotification('جاري تحميل العرض التوضيحي...', 'info');
+            
+            // تسجيل الدخول تلقائيًا كمستخدم تجريبي
+            const demoUser = {
+                name: 'مستخدم تجريبي',
+                email: 'demo@example.com',
+                type: 'student'
+            };
+            
+            currentUser = demoUser;
+            updateUserInterface();
+            
+            // تعبئة بيانات تجريبية
+            summaryText.innerHTML = `
+                <h4>تلخيص متوسط لملف PDF تجريبي:</h4>
+                <p>هذا عرض توضيحي لكيفية عمل الموقع. عند رفع ملف PDF حقيقي، سيتم تحليل النص واستخراج النقاط الرئيسية تلقائيًا.</p>
+                <p>النقاط الرئيسية التي تم استخلاصها:</p>
+                <ul>
+                    <li>التلخيص الآلي يوفر وقت وجهد المستخدمين</li>
+                    <li>الاختبارات التفاعلية تساعد على قياس مدى الفهم</li>
+                    <li>التقييم الفوري يساعد على تحسين الأداء</li>
+                    <li>مقارنة النتائج تحفز على التحسين المستمر</li>
+                </ul>
+            `;
+            
+            summaryResult.style.display = 'block';
+            audioSummarySection.style.display = 'block';
+            shareSection.style.display = 'block';
+            
+            // الانتقال إلى قسم التلخيص
+            showSection(uploadSection);
+            
+            // تمرير إلى التلخيص
+            summaryResult.scrollIntoView({ behavior: 'smooth' });
+            
+            showNotification('تم تحميل العرض التوضيحي! يمكنك الآن تجربة ميزات الموقع المختلفة.', 'success');
+        });
+        
+        // التهيئة الأولية
+        updateUserInterface();
+        showSection(homeSection);
+        
+        // تهيئة الوقت الصوتي
+        audioTime.textContent = '0:00 / 2:00';
+        
+        // إضافة بعض المستخدمين التجريبيين إذا لم يكونوا موجودين
+        if (users.length === 0) {
+            users = [
+                {
+                    id: 1,
+                    name: "يوسف حسن",
+                    email: "yh206546@gmail.com",
+                    password: "12345678",
+                    type: "student",
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 2,
+                    name:"youssef hassan",
+                    email: "yh206546@gmail.com",
+                    password: "12345678",
+                    type: "teacher",
+                    createdAt: new Date().toISOString()
+                }
+            ];
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+    </script>
+</body>
+</html>
